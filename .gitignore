@@ -1,0 +1,45 @@
+# Ambientes virtuais
+venv/
+.venv/
+
+# Segredos (o .env.example continua versionado)
+.env
+.env.*
+!.env.example
+**/.env
+
+# Bancos de dados e backups
+*.db
+*.sqlite
+*.sqlite3
+**/data/backups/
+
+# Python e testes
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Editor
+.vscode/
+.idea/
+
+# Chaves, backups cifrados, logs e arquivos locais de ferramentas
+*.age
+*.pem
+*.key
+*.log
+.claude/
+
+# Pastas de clientes ficam só na máquina e no servidor (base de informações, compose): do repositório, só o modelo
+funcionario-digital/clientes/*
+!funcionario-digital/clientes/_template/
+
+# Certificados, backups, notas fiscais e planilhas
+*.pfx
+*.p12
+*.bak
+*.xml
+*.pdf
+*.xls
+*.xlsx
+*.csv

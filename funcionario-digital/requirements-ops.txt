@@ -1,0 +1,6 @@
+# Dependências das ferramentas de OPERAÇÃO (scripts/backup_externo.py), instaladas NO SERVIDOR, FORA da imagem da aplicação.
+# Nunca adicione estas dependências a requirements.txt. Instalação sugerida, em um ambiente virtual próprio:
+#   python3 -m venv /opt/funcionario-digital-ops && /opt/funcionario-digital-ops/bin/pip install -r requirements-ops.txt
+# Além disto, o servidor precisa do binário `age` (pacote do sistema, ex.: apt install age). O scripts/restaurar_backup_externo.py
+# roda no computador do operador e só precisa do Python e do binário `age` (sem pacotes deste arquivo).
+boto3==1.43.120

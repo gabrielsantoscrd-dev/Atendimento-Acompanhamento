@@ -1,0 +1,12 @@
+{
+  "_comentario": "Cada chave é a tag usada no link do anúncio (sem #). 'origem' é o canal, 'campanha' é o nome legível que aparece nos relatórios. Edite este arquivo sempre que criar uma campanha nova — não precisa mexer em código.",
+
+  "promo-verao": {
+    "origem": "instagram-ads",
+    "campanha": "Promoção de Verão 2026"
+  },
+  "google-busca": {
+    "origem": "google-ads",
+    "campanha": "Busca — palavras-chave gerais"
+  }
+}

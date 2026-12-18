@@ -1,0 +1,21 @@
+# Configuração do proxy reverso (Caddy) — adiciona HTTPS automático
+# (Let's Encrypt) para cada cliente, sem precisar configurar certificado
+# manualmente. Um bloco por cliente.
+#
+# Pré-requisito: o subdomínio de cada cliente precisa ter um registro DNS
+# tipo A apontando para o IP do servidor (configurado no provedor de DNS
+# do domínio, ex: Registro.br, Cloudflare, etc.) ANTES de reiniciar o Caddy
+# com um domínio novo — senão a emissão do certificado falha.
+#
+# Depois de editar este arquivo, aplique com:
+#   docker compose restart caddy
+
+# Exemplo — troque pelos domínios reais de cada cliente:
+#
+# clinica-vitalis.suaempresa.com {
+#     reverse_proxy app-clinica-vitalis:8000
+# }
+#
+# loja-exemplo.suaempresa.com {
+#     reverse_proxy app-loja-exemplo:8000
+# }

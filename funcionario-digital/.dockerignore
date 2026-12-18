@@ -1,0 +1,32 @@
+# Contexto de build: nada de segredos, bancos, dados de clientes ou testes na imagem.
+# Os dados do cliente (data/) entram por volume em tempo de execução e as
+# variáveis por env_file (veja clientes/_template/docker-compose.yml).
+
+# Segredos e configuração por cliente
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Dados e instâncias de clientes
+clientes/
+data/
+*.db
+**/*.db
+
+# Ambientes virtuais, controle de versão e caches
+venv/
+.venv/
+.git
+__pycache__
+**/__pycache__
+.pytest_cache
+.vscode
+
+# Testes
+tests/
+
+# Ferramentas de OPERAÇÃO (rodam no servidor ou no computador do operador, fora do container): não entram na imagem
+requirements-ops.txt
+scripts/backup_externo.py
+scripts/restaurar_backup_externo.py

@@ -1,0 +1,38 @@
+# Infraestrutura COMPARTILHADA — sobe UMA VEZ no servidor e atende TODOS os clientes: o proxy reverso (Caddy),
+# que dá HTTPS automático e leva cada domínio ao container do cliente certo. A WhatsApp Cloud API da Meta chama
+# o webhook de cada cliente por HTTPS público (https://DOMINIO-DO-CLIENTE/webhook/whatsapp), então não há mais
+# nenhum serviço de WhatsApp para hospedar aqui.
+#
+# O que NÃO fica aqui: o backend do Funcionário Digital de cada cliente (FastAPI + banco de dados). Ele é leve e
+# sobe separado, um container por cliente, a partir de clientes/_template (veja scripts/novo_cliente.py).
+#
+# Como usar (uma vez só, na primeira instalação do servidor):
+#   1. Edite o Caddyfile com um bloco por cliente (o domínio precisa de um registro DNS A apontando para o servidor)
+#   2. docker compose up -d
+#   3. Para cada cliente novo: suba o container dele, acrescente o bloco no Caddyfile e rode
+#      `docker compose restart caddy`; depois cadastre o webhook no painel da Meta (veja o README)
+
+services:
+  caddy:
+    image: caddy:2
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - funcionario-digital-net
+
+volumes:
+  caddy_data:
+  caddy_config:
+
+networks:
+  # rede nomeada e não-externa aqui: este compose é quem cria a rede.
+  # Os composes de cada cliente (clientes/*/docker-compose.yml) se conectam
+  # a ela como rede "external", para o Caddy alcançar cada container pelo nome.
+  funcionario-digital-net:
+    name: funcionario-digital-net

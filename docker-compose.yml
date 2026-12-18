@@ -1,0 +1,41 @@
+# Template para o backend de UM cliente — leve, isolado nos dados, mas
+# compartilhando o servidor (e o proxy reverso Caddy) com outros clientes.
+#
+# NÃO edite este arquivo diretamente. Use scripts/novo_cliente.py para gerar
+# uma cópia configurada em clientes/<nome-do-cliente>/, ou copie manualmente
+# seguindo os passos abaixo.
+#
+# Como usar manualmente para um cliente novo:
+#   1. Copie esta pasta modelo: cp -r clientes/_template clientes/nome-do-cliente
+#   2. Edite clientes/nome-do-cliente/.env com os dados desse cliente
+#      (BUSINESS_NAME, CLIENTE_SLUG=nome-do-cliente, HOST_PORT único, credenciais da Meta)
+#   3. Preencha clientes/nome-do-cliente/data/knowledge_base.md
+#   4. cd clientes/nome-do-cliente && docker compose -p cliente-nome-do-cliente up -d --build
+#
+# Cada cliente roda numa porta diferente (HOST_PORT no .env dele) — assim
+# vários clientes convivem no mesmo servidor sem conflito.
+
+services:
+  app:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+    restart: always
+    # nome previsível — é assim que o proxy reverso compartilhado (Caddy)
+    # encontra este container pelo nome, independente do prefixo de projeto
+    container_name: app-${CLIENTE_SLUG:?defina CLIENTE_SLUG no .env deste cliente}
+    env_file:
+      - .env
+    ports:
+      - "${HOST_PORT:-8001}:8000"
+    volumes:
+      - ./data:/app/data
+    networks:
+      - funcionario-digital-net
+
+networks:
+  # conecta na rede criada pela infraestrutura compartilhada (docker-compose.yml
+  # na raiz do projeto) — é assim que o Caddy alcança este container pelo nome
+  funcionario-digital-net:
+    external: true
+    name: funcionario-digital-net
